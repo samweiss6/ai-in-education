@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy &amp; Recommendations | AI in K-12 Education</title>
+<meta name="description" content="A wiki resource on the benefits and risks of artificial intelligence in K-12 education, for teachers, students, parents, administrators, and policymakers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+  /* ============ COLORS & FONTS ============
+     Paper-tinted neutrals, Word blue as the one accent.
+     Every space is a multiple of 4px. */
+  :root {
+    --bg: #f7f5f0;          /* page, off-white paper */
+    --paper: #fffefb;       /* article card */
+    --raised: #efebe3;
+    --line: rgba(31, 27, 22, 0.10);
+    --text: #1f1b16;        /* primary */
+    --text-2: #4f4940;      /* secondary */
+    --muted: #6f675c;       /* meta and captions */
+    --blue: #2b579a;        /* Word blue, the accent */
+    --blue-ink: #22467d;    /* links on paper */
+    --blue-tint: #e8edf5;   /* current section in contents */
+    --card: #fdf8e6;        /* vocabulary index card */
+    --card-line: #e6d9ad;
+    --card-rule: #d48a78;   /* the red rule on an index card */
+    --card-label: #6e5310;
+    --todo: #ffe08a;
+
+    --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Cambria, Georgia, "Times New Roman", serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--blue-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color 150ms var(--ease);
+  }
+  a:hover { color: var(--blue); }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ============ HEADER ============ */
+  .site-header {
+    background: var(--blue);
+    color: #fff;
+    padding: 48px 0 40px;
+  }
+  .site-header .inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .site-header h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .site-header p {
+    margin: 0;
+    max-width: 640px;
+    font-size: 18px;
+    line-height: 28px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .site-header .byline {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  /* ============ READER GUIDE ============ */
+  .audience {
+    max-width: 1120px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+  .audience-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .audience h2 {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0 4px;
+  }
+  .audience-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .audience-row:first-of-type { border-top: none; }
+  .audience-row .who { font-weight: 600; }
+  .audience-row .where { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+  /* ============ LAYOUT ============ */
+  .layout {
+    max-width: 1120px;
+    margin: 32px auto 64px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Contents */
+  .toc {
+    position: sticky;
+    top: 24px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .toc summary {
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0 8px 8px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc li { counter-increment: toc; margin: 0 0 2px; }
+  .toc a {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .toc a::before {
+    content: counter(toc);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .toc a:hover { background: var(--raised); color: var(--text); }
+  .toc a[aria-current="true"] {
+    background: var(--blue-tint);
+    color: var(--blue-ink);
+    font-weight: 600;
+  }
+  .toc a[aria-current="true"]::before { color: var(--blue-ink); }
+
+  /* Article */
+  main {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 40px 48px 48px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  section + section {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 36px;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 600;
+    margin: 32px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  main p, main li { max-width: 68ch; }
+
+  /* Back to contents: phones only, since the contents stay on screen on computers */
+  .to-top { display: none; }
+
+  /* Tool list */
+  .tool-list { padding-left: 24px; margin: 0 0 16px; }
+  .tool-list li { margin-bottom: 8px; padding-left: 4px; }
+  .tool-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Vocabulary box, styled as an index card */
+  .vocab {
+    max-width: 68ch;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 8px;
+    padding: 12px 16px 16px;
+    margin: 24px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .vocab .label {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--card-label);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--card-rule);
+  }
+  .vocab p { margin: 0; }
+
+  /* Highlight for missing stats / notes to the team */
+  mark.todo {
+    background: var(--todo);
+    color: var(--text);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Glossary */
+  dl.glossary { margin: 0; }
+  dl.glossary dt { font-weight: 600; margin-top: 16px; }
+  dl.glossary dd { margin: 4px 0 0; color: var(--text-2); }
+
+  /* References: APA hanging indent */
+  .references p {
+    font-size: 16px;
+    line-height: 24px;
+    padding-left: 40px;
+    text-indent: -40px;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+    padding: 0 16px 48px;
+  }
+
+  /* ============ PHONES & SMALL SCREENS ============ */
+  @media (max-width: 860px) {
+    .site-header { padding: 32px 0; }
+    .site-header .inner { padding: 0 16px; }
+    .site-header p { font-size: 17px; line-height: 26px; }
+    .audience, .layout { padding: 0 16px; }
+    .audience { margin-top: 24px; }
+    .audience-panel { padding: 4px 16px; }
+    .audience-row { grid-template-columns: 1fr; gap: 4px; }
+    .layout { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    .toc {
+      position: static;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .toc summary { padding: 0 8px; }
+    .toc[open] summary { padding-bottom: 8px; }
+    .toc summary::after { content: " ▾"; }
+    .toc[open] summary::after { content: " ▴"; }
+    main { padding: 24px 20px 32px; border-radius: 12px; }
+    h2.section-title { font-size: 24px; line-height: 32px; }
+    .to-top {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .toc, .audience, .to-top { display: none; }
+    .layout { display: block; }
+    main { border: none; padding: 0; box-shadow: none; }
+  }
+
+  /* ============ SITE NAVIGATION (every page) ============ */
+  .site-nav { background: var(--blue-ink); }
+  .site-nav ul {
+    max-width: 1120px; margin: 0 auto; padding: 0 12px;
+    list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px;
+  }
+  .site-nav a {
+    display: block; padding: 12px 12px; color: rgba(255,255,255,0.86);
+    text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .site-nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+  .site-nav a:focus-visible { outline-color: #fff; }
+
+  .writer {
+    margin: 0 0 4px; color: var(--muted);
+    font-size: 15px; line-height: 20px;
+  }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-2); }
+
+  /* ============ CHARTS ============ */
+  figure.chart {
+    position: relative; overflow: hidden;
+    max-width: 68ch; margin: 24px 0; padding: 16px 20px 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  }
+  .chart .chart-title { font-weight: 600; font-size: 16px; line-height: 24px; margin: 0 0 12px; }
+  .bar-row {
+    display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 12px;
+    align-items: center; margin: 0 0 8px;
+  }
+  .bar-label { font-size: 15px; line-height: 20px; color: var(--text-2); }
+  .bar-track { position: relative; height: 24px; }
+  .bar {
+    height: 24px; background: #c4bcae; border-radius: 0 4px 4px 0;
+    min-width: 4px; transition: filter 150ms var(--ease);
+  }
+  .bar.is-key { background: var(--blue); }
+  .bar-row:hover .bar { filter: brightness(1.08); }
+  .bar-value {
+    position: absolute; top: 0; line-height: 24px; font-size: 14px; font-weight: 600;
+    color: var(--text); padding-left: 8px; font-variant-numeric: tabular-nums;
+  }
+  .chart figcaption { font-size: 13px; line-height: 18px; color: var(--muted); margin-top: 8px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ============ BENEFITS / RISKS SUMMARY GRAPHIC ============ */
+  .balance {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; max-width: 760px;
+  }
+  .balance > div { border-radius: 12px; padding: 16px 20px; border: 1px solid var(--line); }
+  .balance .pro { background: #eef5ee; border-color: #cfe2cf; }
+  .balance .con { background: #f8eeea; border-color: #ead3c9; }
+  .balance h3 { margin: 0 0 8px; font-size: 17px; }
+  .balance ul { margin: 0; padding-left: 20px; }
+  .balance li { margin-bottom: 8px; max-width: none; }
+  .balance .more { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+  /* ============ PAGE CARDS (home) ============ */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0 24px; }
+  .card {
+    display: block; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; text-decoration: none; color: var(--text);
+    transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+  .card:hover { border-color: var(--blue); box-shadow: 0 2px 8px rgba(0,0,0,0.06); color: var(--text); }
+  .card strong { display: block; font-size: 17px; color: var(--blue-ink); margin-bottom: 4px; }
+  .card span { display: block; font-size: 15px; line-height: 22px; color: var(--text-2); }
+  .card em { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* ============ TABLES ============ */
+  .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 22px; }
+  table.data th, table.data td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  table.data th { background: var(--raised); font-weight: 600; }
+  table.data td.status { white-space: nowrap; font-weight: 600; }
+  .ok { color: #2d6a30; } .changed { color: #8a5a00; }
+
+  .note { font-size: 15px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .balance { grid-template-columns: 1fr; }
+    .site-nav ul {
+      flex-wrap: nowrap; overflow-x: auto; padding: 0 8px; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav li { flex: none; }
+    .site-nav a { padding: 12px 8px; font-size: 15px; white-space: nowrap; }
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print { .site-nav { display: none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <h1>Policy &amp; Recommendations</h1>
+    <p>The rules taking shape for AI in schools, and what each stakeholder can do.</p>
+    <p class="byline">Liana Pacione, Ryan Gonzalez, and Sam Weiss · LIS 4022 · Florida State University</p>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Site pages"><ul><li><a href="index.html">Home</a></li><li><a href="perspectives-benefits.html">Perspectives &amp; Benefits</a></li><li><a href="history-uses-risks.html">History, Uses &amp; Risks</a></li><li><a href="policy-recommendations.html" aria-current="page">Policy &amp; Recommendations</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About &amp; Peer Review</a></li><li><a href="references.html">References</a></li></ul></nav>
+
+<div class="layout">
+  <details class="toc" id="contents" open>
+    <summary>On this page</summary>
+    <ol><li><a href="#policy">New &amp; Old Policy and Guidelines</a></li><li><a href="#recommendations">Recommendations for Stakeholders</a></li></ol>
+  </details>
+  <main>
+    <p class="writer">Lead writer: Sam Weiss</p>
+<section id="policy">
+<h2 class="section-title">New &amp; Old Policy and Guidelines</h2>
+
+<p>Because ChatGPT reached students before schools had policies for it, early decisions were made school by school. Rules are now being written at every level of government.</p>
+
+<h3>School and district policy</h3>
+<p>Local rules are still rare. In spring 2025, only 19% of teachers worked at a school with an AI policy. To help leaders write their own, the Region 8 Comprehensive Center compiled a set of decision points for K-12 AI policies, drawing on 2023 U.S. Department of Education guidance and on published guidance from seven state education agencies.</p>
+
+<h3>Federal guidance</h3>
+<p>The current federal approach encourages schools to adopt AI. In July 2025, responding to the April 2025 executive order <em>Advancing Artificial Intelligence Education for American Youth</em>, the U.S. Department of Education told grant recipients that existing federal education funds may be used for AI-based instructional materials, AI-enhanced high-impact tutoring, and AI tools for college and career advising, as long as each use meets existing legal requirements. The guidance also calls for attention to student privacy, teaching students about appropriate AI use, and involving parents in decisions about new technology.</p>
+
+<h3>Florida’s new rules</h3>
+<p>Many states have issued voluntary guidance, but Florida adopted binding rules. On September 16, 2026, the Florida State Board of Education approved rules that require school districts, charter school boards, and state colleges to adopt AI policies. Under the K-12 rules, schools must:</p>
+<ul>
+  <li>notify parents when an AI instructional tool is approved, including the tool, the courses, and how students will use it;</li>
+  <li>let parents choose whether to opt their child in, and offer a non-AI alternative;</li>
+  <li>ban AI designed to meet a student’s social or emotional needs or to simulate companionship;</li>
+  <li>prohibit vendors from selling student data or using it to train AI models;</li>
+  <li>prohibit undisclosed behavior monitoring, social scoring, and psychological profiling;</li>
+  <li>set clear academic integrity expectations; and</li>
+  <li>give tools used from VPK through grade 5 additional review for age appropriateness.</li>
+</ul>
+<p>Florida’s rules respond directly to several risks described on this site, including <a href="history-uses-risks.html#risks">privacy and emotional reliance</a>. They also show a tension in AI policy: federal guidance focuses on expanding AI use, while Florida’s rules focus on protecting students.</p>
+
+<a class="to-top" href="#contents">↑ Back to contents</a>
+</section>
+<section id="recommendations">
+<h2 class="section-title">Recommendations for Stakeholders</h2>
+
+<p>These recommendations follow from the research and policies on this site. Each group has a different role in making AI support learning instead of replacing it.</p>
+
+<h3 id="for-teachers">Teachers</h3>
+<ul>
+  <li>State for each assignment whether AI is allowed and for what, since unclear rules make integrity harder to judge.</li>
+  <li>Encourage “instrumental” uses, such as asking AI to explain a concept or quiz you, over getting finished answers.</li>
+  <li>Use AI to save time on planning and materials, and check everything it produces for errors before students see it.</li>
+  <li>Show students how you use AI yourself, including when you decide not to use it.</li>
+</ul>
+
+<h3 id="for-students">Students</h3>
+<ul>
+  <li>Use AI to understand, not to finish. Students who leaned on unrestricted AI during practice did worse on exams without it.</li>
+  <li>Practice without AI before tests, and double-check facts and sources AI gives you.</li>
+  <li>When you are unsure whether a use is allowed, ask your teacher first.</li>
+  <li>Try a problem on your own before asking AI, then use it to check your thinking or explain what you missed.</li>
+</ul>
+
+<h3 id="for-parents">Parents and guardians</h3>
+<ul>
+  <li>Ask which AI tools your child’s school uses and what student data they collect. Florida schools must notify parents and get opt-in before students use an approved tool.</li>
+  <li>Talk with your child about chatbots as friends or emotional support, since many students already use them this way.</li>
+  <li>Ask your child to show you how they use AI for homework, so you can talk about which uses help them learn.</li>
+</ul>
+
+<h3 id="for-administrators">Administrators and policymakers</h3>
+<ul>
+  <li>Adopt a written AI policy and involve families in writing it; few schools have one yet.</li>
+  <li>Fund teacher training, which reviews and surveys consistently identify as the biggest gap.</li>
+  <li>Choose tools with learning safeguards and strong data protections over general-purpose chatbots.</li>
+  <li>Review the policy every year, since AI tools and state rules are changing quickly.</li>
+</ul>
+
+<a class="to-top" href="#contents">↑ Back to contents</a>
+</section>
+
+  </main>
+</div>
+<footer>
+  AI in K-12 Education wiki · Liana Pacione, Ryan Gonzalez, and Sam Weiss · LIS 4022 · Florida State University · Fall 2026<br>
+  <a href="references.html">References</a> · <a href="about.html">About this wiki</a>
+</footer>
+<script>
+  (function () {
+    var cur = document.querySelector('.site-nav a[aria-current="page"]');
+    if (!cur) return;
+    function reveal() {
+      var ul = cur.parentNode.parentNode;
+      ul.scrollLeft += cur.getBoundingClientRect().left - ul.getBoundingClientRect().left - 8;
+    }
+    reveal();
+    window.addEventListener('load', reveal);
+  })();
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('contents').removeAttribute('open');
+  }
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    function mark(id) {
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (byId[id]) byId[id].setAttribute('aria-current', 'true');
+    }
+    function update() {
+      var secs = document.querySelectorAll('main section');
+      var current = secs.length ? secs[0].id : null;
+      secs.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= 120) current = sec.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 && secs.length) {
+        current = secs[secs.length - 1].id;
+      }
+      mark(current);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>

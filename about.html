@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About This Wiki | AI in K-12 Education</title>
+<meta name="description" content="A wiki resource on the benefits and risks of artificial intelligence in K-12 education, for teachers, students, parents, administrators, and policymakers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+  /* ============ COLORS & FONTS ============
+     Paper-tinted neutrals, Word blue as the one accent.
+     Every space is a multiple of 4px. */
+  :root {
+    --bg: #f7f5f0;          /* page, off-white paper */
+    --paper: #fffefb;       /* article card */
+    --raised: #efebe3;
+    --line: rgba(31, 27, 22, 0.10);
+    --text: #1f1b16;        /* primary */
+    --text-2: #4f4940;      /* secondary */
+    --muted: #6f675c;       /* meta and captions */
+    --blue: #2b579a;        /* Word blue, the accent */
+    --blue-ink: #22467d;    /* links on paper */
+    --blue-tint: #e8edf5;   /* current section in contents */
+    --card: #fdf8e6;        /* vocabulary index card */
+    --card-line: #e6d9ad;
+    --card-rule: #d48a78;   /* the red rule on an index card */
+    --card-label: #6e5310;
+    --todo: #ffe08a;
+
+    --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --serif: "Source Serif 4", Cambria, Georgia, "Times New Roman", serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--blue-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color 150ms var(--ease);
+  }
+  a:hover { color: var(--blue); }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ============ HEADER ============ */
+  .site-header {
+    background: var(--blue);
+    color: #fff;
+    padding: 48px 0 40px;
+  }
+  .site-header .inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .site-header h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .site-header p {
+    margin: 0;
+    max-width: 640px;
+    font-size: 18px;
+    line-height: 28px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .site-header .byline {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  /* ============ READER GUIDE ============ */
+  .audience {
+    max-width: 1120px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+  .audience-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .audience h2 {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0 4px;
+  }
+  .audience-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .audience-row:first-of-type { border-top: none; }
+  .audience-row .who { font-weight: 600; }
+  .audience-row .where { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+  /* ============ LAYOUT ============ */
+  .layout {
+    max-width: 1120px;
+    margin: 32px auto 64px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* Contents */
+  .toc {
+    position: sticky;
+    top: 24px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .toc summary {
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0 8px 8px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc li { counter-increment: toc; margin: 0 0 2px; }
+  .toc a {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .toc a::before {
+    content: counter(toc);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .toc a:hover { background: var(--raised); color: var(--text); }
+  .toc a[aria-current="true"] {
+    background: var(--blue-tint);
+    color: var(--blue-ink);
+    font-weight: 600;
+  }
+  .toc a[aria-current="true"]::before { color: var(--blue-ink); }
+
+  /* Article */
+  main {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 40px 48px 48px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  section + section {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 36px;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 600;
+    margin: 32px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  main p, main li { max-width: 68ch; }
+
+  /* Back to contents: phones only, since the contents stay on screen on computers */
+  .to-top { display: none; }
+
+  /* Tool list */
+  .tool-list { padding-left: 24px; margin: 0 0 16px; }
+  .tool-list li { margin-bottom: 8px; padding-left: 4px; }
+  .tool-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Vocabulary box, styled as an index card */
+  .vocab {
+    max-width: 68ch;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 8px;
+    padding: 12px 16px 16px;
+    margin: 24px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .vocab .label {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--card-label);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--card-rule);
+  }
+  .vocab p { margin: 0; }
+
+  /* Highlight for missing stats / notes to the team */
+  mark.todo {
+    background: var(--todo);
+    color: var(--text);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Glossary */
+  dl.glossary { margin: 0; }
+  dl.glossary dt { font-weight: 600; margin-top: 16px; }
+  dl.glossary dd { margin: 4px 0 0; color: var(--text-2); }
+
+  /* References: APA hanging indent */
+  .references p {
+    font-size: 16px;
+    line-height: 24px;
+    padding-left: 40px;
+    text-indent: -40px;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+    padding: 0 16px 48px;
+  }
+
+  /* ============ PHONES & SMALL SCREENS ============ */
+  @media (max-width: 860px) {
+    .site-header { padding: 32px 0; }
+    .site-header .inner { padding: 0 16px; }
+    .site-header p { font-size: 17px; line-height: 26px; }
+    .audience, .layout { padding: 0 16px; }
+    .audience { margin-top: 24px; }
+    .audience-panel { padding: 4px 16px; }
+    .audience-row { grid-template-columns: 1fr; gap: 4px; }
+    .layout { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    .toc {
+      position: static;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+    .toc summary { padding: 0 8px; }
+    .toc[open] summary { padding-bottom: 8px; }
+    .toc summary::after { content: " ▾"; }
+    .toc[open] summary::after { content: " ▴"; }
+    main { padding: 24px 20px 32px; border-radius: 12px; }
+    h2.section-title { font-size: 24px; line-height: 32px; }
+    .to-top {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .toc, .audience, .to-top { display: none; }
+    .layout { display: block; }
+    main { border: none; padding: 0; box-shadow: none; }
+  }
+
+  /* ============ SITE NAVIGATION (every page) ============ */
+  .site-nav { background: var(--blue-ink); }
+  .site-nav ul {
+    max-width: 1120px; margin: 0 auto; padding: 0 12px;
+    list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px;
+  }
+  .site-nav a {
+    display: block; padding: 12px 12px; color: rgba(255,255,255,0.86);
+    text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .site-nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+  .site-nav a:focus-visible { outline-color: #fff; }
+
+  .writer {
+    margin: 0 0 4px; color: var(--muted);
+    font-size: 15px; line-height: 20px;
+  }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text-2); }
+
+  /* ============ CHARTS ============ */
+  figure.chart {
+    position: relative; overflow: hidden;
+    max-width: 68ch; margin: 24px 0; padding: 16px 20px 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  }
+  .chart .chart-title { font-weight: 600; font-size: 16px; line-height: 24px; margin: 0 0 12px; }
+  .bar-row {
+    display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 12px;
+    align-items: center; margin: 0 0 8px;
+  }
+  .bar-label { font-size: 15px; line-height: 20px; color: var(--text-2); }
+  .bar-track { position: relative; height: 24px; }
+  .bar {
+    height: 24px; background: #c4bcae; border-radius: 0 4px 4px 0;
+    min-width: 4px; transition: filter 150ms var(--ease);
+  }
+  .bar.is-key { background: var(--blue); }
+  .bar-row:hover .bar { filter: brightness(1.08); }
+  .bar-value {
+    position: absolute; top: 0; line-height: 24px; font-size: 14px; font-weight: 600;
+    color: var(--text); padding-left: 8px; font-variant-numeric: tabular-nums;
+  }
+  .chart figcaption { font-size: 13px; line-height: 18px; color: var(--muted); margin-top: 8px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ============ BENEFITS / RISKS SUMMARY GRAPHIC ============ */
+  .balance {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; max-width: 760px;
+  }
+  .balance > div { border-radius: 12px; padding: 16px 20px; border: 1px solid var(--line); }
+  .balance .pro { background: #eef5ee; border-color: #cfe2cf; }
+  .balance .con { background: #f8eeea; border-color: #ead3c9; }
+  .balance h3 { margin: 0 0 8px; font-size: 17px; }
+  .balance ul { margin: 0; padding-left: 20px; }
+  .balance li { margin-bottom: 8px; max-width: none; }
+  .balance .more { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+  /* ============ PAGE CARDS (home) ============ */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0 24px; }
+  .card {
+    display: block; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; text-decoration: none; color: var(--text);
+    transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+  .card:hover { border-color: var(--blue); box-shadow: 0 2px 8px rgba(0,0,0,0.06); color: var(--text); }
+  .card strong { display: block; font-size: 17px; color: var(--blue-ink); margin-bottom: 4px; }
+  .card span { display: block; font-size: 15px; line-height: 22px; color: var(--text-2); }
+  .card em { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* ============ TABLES ============ */
+  .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 22px; }
+  table.data th, table.data td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  table.data th { background: var(--raised); font-weight: 600; }
+  table.data td.status { white-space: nowrap; font-weight: 600; }
+  .ok { color: #2d6a30; } .changed { color: #8a5a00; }
+
+  .note { font-size: 15px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .balance { grid-template-columns: 1fr; }
+    .site-nav ul {
+      flex-wrap: nowrap; overflow-x: auto; padding: 0 8px; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    }
+    .site-nav ul::-webkit-scrollbar { display: none; }
+    .site-nav li { flex: none; }
+    .site-nav a { padding: 12px 8px; font-size: 15px; white-space: nowrap; }
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print { .site-nav { display: none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <h1>About This Wiki</h1>
+    <p>Who made this site, how it meets our proposal, and how peer review shaped it.</p>
+    <p class="byline">Liana Pacione, Ryan Gonzalez, and Sam Weiss · LIS 4022 · Florida State University</p>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Site pages"><ul><li><a href="index.html">Home</a></li><li><a href="perspectives-benefits.html">Perspectives &amp; Benefits</a></li><li><a href="history-uses-risks.html">History, Uses &amp; Risks</a></li><li><a href="policy-recommendations.html">Policy &amp; Recommendations</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html" aria-current="page">About &amp; Peer Review</a></li><li><a href="references.html">References</a></li></ul></nav>
+
+<div class="layout">
+  <details class="toc" id="contents" open>
+    <summary>On this page</summary>
+    <ol><li><a href="#team">Our Team</a></li><li><a href="#standards">How We Met Our Proposal Standards</a></li><li><a href="#peer-review">Peer Review Summary</a></li></ol>
+  </details>
+  <main>
+    <p class="writer">Lead writer: Sam Weiss</p>
+<section id="team">
+<h2 class="section-title">Our Team</h2>
+
+<p>This wiki was created by Group 7 for LIS 4022, Writing for the Information Professions, at Florida State University in Fall 2026. It gathers research on the benefits and risks of AI in K-12 education for teachers, students, parents, and administrators.</p>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th>Member</th><th>Role</th><th>Pages and sections</th></tr></thead>
+  <tbody>
+    <tr><td>Liana Pacione</td><td>Project Manager and Proofreader</td><td>Home (Overview); <a href="perspectives-benefits.html">Perspectives &amp; Benefits</a>; <a href="glossary.html">Glossary</a></td></tr>
+    <tr><td>Ryan Gonzalez</td><td>Layout and Design Editor</td><td><a href="history-uses-risks.html">History, Uses &amp; Risks</a>; site layout and charts</td></tr>
+    <tr><td>Sam Weiss</td><td>Citation Manager and Peer Review Coordinator</td><td><a href="policy-recommendations.html">Policy &amp; Recommendations</a>; About &amp; Peer Review; <a href="references.html">References</a></td></tr>
+  </tbody>
+</table></div>
+
+<a class="to-top" href="#contents">↑ Back to contents</a>
+</section>
+<section id="standards">
+<h2 class="section-title">How We Met Our Proposal Standards</h2>
+<p>Our proposal set standards for content, design, and sources. This table shows how the final site meets each one, and what we did instead where our plans changed.</p><div class="table-wrap"><table class="data"><thead><tr><th>Standard from our proposal</th><th>Status</th><th>How it was met</th></tr></thead><tbody><tr><td>Organized, plain-language sections with clear headings and vocabulary boxes</td><td class="status ok">Met</td><td>Every section has a heading and short paragraphs; a vocabulary box defines cognitive offloading where it first appears, and a full glossary defines 18 key terms.</td></tr><tr><td>Navigation that lets each stakeholder group find relevant sections</td><td class="status ok">Met</td><td>The home page has a “Where to start” panel for teachers, students, parents, and administrators, and every page has the same site menu and an “On this page” contents list.</td></tr><tr><td>A single HTML page</td><td class="status changed">Changed</td><td>The final assignment requires a home page plus at least one page per group member, so we split the site into a home page, one page for each member’s subtopics, a glossary, an About page, and a reference list. The design, colors, and navigation are the same on every page.</td></tr><tr><td>Readable on phones and computers</td><td class="status ok">Met</td><td>The layout switches to one column on small screens, the site menu scrolls sideways, the contents list collapses, and charts stack their labels.</td></tr><tr><td>Consistent font and a simple, Word-like color scheme</td><td class="status ok">Met</td><td>One sans-serif body font and one serif heading font are used throughout, with Word blue as the main accent color and neutral grey in the charts.</td></tr><tr><td>Charts built from survey data, crediting their sources</td><td class="status ok">Met</td><td>Three charts use data from Pew Research Center and the Center for Democracy &amp; Technology, and each caption names its source.</td></tr><tr><td>Images that illustrate classroom use</td><td class="status changed">Changed</td><td>Our standards require images to be made by the group or openly licensed. Instead of photos of real classrooms and students, we used our own charts and a benefits-and-risks summary graphic.</td></tr><tr><td>Real-world classroom examples</td><td class="status ok">Met</td><td>Current Classroom Uses describes how teachers plan with AI, how students use chatbots, and a high school AI tutoring study.</td></tr><tr><td>APA 7th edition in-text citations in every section that makes a factual claim</td><td class="status changed">Changed</td><td>Our instructor confirmed that in-text citations are not required for this assignment, so we list every source in one place on the References page instead. Statistics still name the organization or survey they come from where it helps the reader, and each chart caption credits its data source.</td></tr><tr><td>Complete reference list with working DOIs or URLs</td><td class="status ok">Met</td><td>All 16 sources used on the site appear on the References page in APA 7th edition format, each with a working DOI or URL.</td></tr><tr><td>At least half of sources peer-reviewed, favoring K-12 studies</td><td class="status ok">Met</td><td>8 of 16 sources (50%) are peer-reviewed and marked with an asterisk; 7 of the 8 study K-12 students or schools. The other sources are national surveys and current federal and state policy documents.</td></tr><tr><td>About 2,900 words, each section within about 10% of its target</td><td class="status changed">Changed</td><td>The ten planned sections total about 3,510 words, not counting references, charts, or navigation. Six sections are within about 10% of their targets. Four ran longer: the Overview (about 370 words; target 250), Students’ &amp; Teachers’ Perspectives (about 620; target 350), Benefits (about 305; target 250), and the Glossary (18 terms, about 320 words; target 150). These sections added detail on how teachers use AI, teacher training, and measured learning outcomes, and the glossary grew to cover more of the vocabulary used across the site.</td></tr><tr><td>Peer Review Summary</td><td class="status ok">Met</td><td>See the Peer Review Summary below.</td></tr></tbody></table></div>
+<a class="to-top" href="#contents">↑ Back to contents</a>
+</section>
+<section id="peer-review">
+<h2 class="section-title">Peer Review Summary</h2>
+
+<p>Our draft proposal received five peer reviews. We sorted the feedback by how many reviewers raised each point and revised the plan that became this site.</p>
+<ul>
+  <li><strong>Too few peer-reviewed sources (three reviewers).</strong> We replaced a study of university students with K-12 studies, including research on AI tutoring and on high school cheating before and after ChatGPT. Half of our final sources are peer-reviewed.</li>
+  <li><strong>Repeated content in the timeline (four reviewers).</strong> We removed the paragraph that repeated our participation plan and turned the timeline into a table.</li>
+  <li><strong>The topic description read like a list.</strong> We rewrote it as connected paragraphs and added citations to every claim reviewers flagged. That writing became the basis for our Overview.</li>
+  <li><strong>Wordy and one-sided wording.</strong> We shortened the topic analysis and replaced “new wave of cheating” with “academic integrity concerns.”</li>
+  <li><strong>Add visuals and real examples.</strong> We added charts built from survey data, a summary graphic of benefits and risks on the home page, and real classroom examples in <a href="history-uses-risks.html#classroom-uses">Current Classroom Uses</a>.</li>
+</ul>
+<p>Reviewers’ comments pushed the project toward stronger evidence and clearer writing, and both are reflected throughout the final site.</p>
+
+<a class="to-top" href="#contents">↑ Back to contents</a>
+</section>
+
+  </main>
+</div>
+<footer>
+  AI in K-12 Education wiki · Liana Pacione, Ryan Gonzalez, and Sam Weiss · LIS 4022 · Florida State University · Fall 2026<br>
+  <a href="references.html">References</a> · <a href="about.html">About this wiki</a>
+</footer>
+<script>
+  (function () {
+    var cur = document.querySelector('.site-nav a[aria-current="page"]');
+    if (!cur) return;
+    function reveal() {
+      var ul = cur.parentNode.parentNode;
+      ul.scrollLeft += cur.getBoundingClientRect().left - ul.getBoundingClientRect().left - 8;
+    }
+    reveal();
+    window.addEventListener('load', reveal);
+  })();
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('contents').removeAttribute('open');
+  }
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    function mark(id) {
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (byId[id]) byId[id].setAttribute('aria-current', 'true');
+    }
+    function update() {
+      var secs = document.querySelectorAll('main section');
+      var current = secs.length ? secs[0].id : null;
+      secs.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= 120) current = sec.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4 && secs.length) {
+        current = secs[secs.length - 1].id;
+      }
+      mark(current);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
